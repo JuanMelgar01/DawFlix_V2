@@ -44,4 +44,8 @@ export class MovieService {
     return this.http.get<Movie>(`${environment.apiUrl}/movies/featured`);
   }
 
+  getMovieById(id: number): Observable<Movie> {
+    return this.http.get<Movie>(`${environment.apiUrl}/movies/${id}`);
+  }
+
 }

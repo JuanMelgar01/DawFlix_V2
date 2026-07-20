@@ -38,6 +38,10 @@ export const routes: Routes = [
 				path: 'home',
 				loadComponent: () => import('./componentes/zonaApp/home').then((m) => m.Home),
 			},
+			{
+				path: 'movie/:id',
+				loadComponent: () => import('./componentes/zonaApp/movieDetail/movie-detail').then((m) => m.MovieDetail),
+			}
 		]
 	},
 	{

@@ -1,4 +1,4 @@
-<article class="movie-card">
+<article class="movie-card" (click)="goToMovie()">
 
     <img
         class="movie-card__image"
@@ -7,40 +7,27 @@
 
     <div class="movie-card__overlay">
 
-        <h3 class="movie-card__title">
+        <app-favorite-button
 
-            {{movie().title}}
+            [isFavorite]="isFavorite()"
 
-        </h3>
-        <button
-            class="movie-card__favorite"
-            (click)="toggleFavorite($event)">
+            (favoriteClick)="toggleFavorite()">
 
-            @if (isFavorite()) {
+        </app-favorite-button>
 
-                ❤️
+        <div class="movie-card__info">
 
-            } @else {
+            <h3 class="movie-card__title">
+                {{ movie().title }}
+            </h3>
 
-                🤍
+            <div class="movie-card__footer">
 
-            }
+                <span>⭐ {{ movie().rating | puntuacion }}</span>
 
-        </button>
+                <span>{{ movie().releaseYear }}</span>
 
-        <div class="movie-card__footer">
-
-            <span>
-
-                ⭐ {{movie().rating}}
-
-            </span>
-
-            <span>
-
-                {{movie().releaseYear}}
-
-            </span>
+            </div>
 
         </div>
 
