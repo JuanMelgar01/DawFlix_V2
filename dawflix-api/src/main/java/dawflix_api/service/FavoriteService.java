@@ -34,8 +34,6 @@ public class FavoriteService {
         User user = authenticationService.getAuthenticatedUser();
         List<Favorite> favorites = favoriteRepository.findByUser(user);
 
-        favorites.forEach(f -> System.out.println("Favorite id " + f.getId() + " , movieId " + f.getMovieId()));
-
         return favorites.stream()
                 .map(favorite -> movieService.getMovieById(favorite.getMovieId()))
                 .toList();

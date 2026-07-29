@@ -5,10 +5,12 @@ import { Movie } from '../../../modelos/movie';
 import { PuntuacionPipe } from '../../../pipes/puntuacion-pipe';
 import { FavoriteButton } from '../../shared/favorite-button/favorite-button';
 import { FavoriteService } from '../../../servicios/favorite-service';
+import { Trailer } from '../../../modelos/trailer';
+import { MovieTrailer } from './movieTrailer/movie-trailer';
 
 @Component({
   selector: 'app-movie-detail',
-  imports: [PuntuacionPipe, FavoriteButton],
+  imports: [PuntuacionPipe, FavoriteButton, MovieTrailer],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
 })
@@ -34,6 +36,7 @@ export class MovieDetail implements OnInit {
   
 
   movie = signal<Movie | null>(null);
+  trailer = signal<Trailer | null>(null);
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -41,6 +44,14 @@ export class MovieDetail implements OnInit {
       .subscribe({
         next: (movie) => {
           this.movie.set(movie);
+        }
+      })
+    
+    this.movieService.getTrailerByMovieId(id)
+      .subscribe({
+        next: (trailer) => {
+          console.log("trailer: ", trailer);
+          this.trailer.set(trailer);
         }
       })
   }

@@ -1,5 +1,7 @@
 package dawflix_api.dto.tmdb;
 
+import java.util.List;
+
 public record TmdbMovieDto(
 
         Long id,
@@ -14,7 +16,15 @@ public record TmdbMovieDto(
 
         Double vote_average,
 
-        String release_date
+        String release_date,
+        
+        Integer runtime,
+
+        String tagline,
+
+        String original_language,
+
+        List<GenreDto> genres
 
 ) {
 }

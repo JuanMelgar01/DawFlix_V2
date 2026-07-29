@@ -6,9 +6,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import dawflix_api.dto.movie.MovieDto;
+import dawflix_api.dto.tmdb.TmdbVideoDto;
 import dawflix_api.service.MovieService;
 import lombok.AllArgsConstructor;
 
@@ -48,5 +50,15 @@ public class MovieController {
     @GetMapping("/upcoming")
     public ResponseEntity<List<MovieDto>> getUpcomingMovies() {
         return ResponseEntity.ok(movieService.getUpcomingMovies());
+    }
+
+    @GetMapping("/{movie_id}/videos")
+    public  ResponseEntity<TmdbVideoDto> getTrailer(@PathVariable Long movie_id) {
+        return ResponseEntity.ok(movieService.getTrailer(movie_id));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<MovieDto>> searchMovies(@RequestParam String query) {
+        return ResponseEntity.ok(movieService.searchMovies(query));
     }
 }

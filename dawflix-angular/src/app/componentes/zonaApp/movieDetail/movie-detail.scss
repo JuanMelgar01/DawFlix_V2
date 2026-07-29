@@ -51,19 +51,19 @@
 //     font-weight:700;
 
 // }
-// .movie-detail__meta{
+.movie-detail__meta{
 
-//     display:flex;
+    display:flex;
 
-//     gap:1.5rem;
+    gap:1.5rem;
 
-//     font-size:1.1rem;
+    font-size:1.1rem;
 
-//     color:#ddd;
+    color:#ddd;
 
-//     flex-wrap:wrap;
+    flex-wrap:wrap;
 
-// }
+}
 // .movie-detail__favorite{
 
 //     width:max-content;
@@ -102,27 +102,27 @@
 
 // }
 
-// .movie-detail__badge{
+.movie-detail__badge{
 
-//     display:flex;
+    display:flex;
 
-//     align-items:center;
+    align-items:center;
 
-//     gap:.35rem;
+    gap:.35rem;
 
-//     padding:.45rem .9rem;
+    padding:.45rem .9rem;
 
-//     border-radius:999px;
+    border-radius:999px;
 
-//     background:rgba(255,255,255,.08);
+    background:rgba(255,255,255,.08);
 
-//     color:var(--text-1);
+    color:var(--text-1);
 
-//     font-size:.9rem;
+    font-size:.9rem;
 
-//     border:1px solid var(--line);
+    border:1px solid var(--line);
 
-// }
+}
 
 .movie-detail{
 
@@ -131,6 +131,12 @@
     position:relative;
 
 }
+
+.movie-detail__overview {
+    max-width: 70ch;
+    line-height: 1.7;
+}
+
 .movie-detail__backdrop{
 
     position:relative;
