@@ -36,8 +36,16 @@ export const routes: Routes = [
 		children: [
 			{
 				path: 'home',
-				loadComponent: () => import('./componentes/zonaApp/home').then((m) => m.Home),
+				loadComponent: () => import('./componentes/zonaApp/pages/home/home').then((m) => m.Home),
 			},
+			{
+				path: 'movie/:id',
+				loadComponent: () => import('./componentes/zonaApp/movieDetail/movie-detail').then((m) => m.MovieDetail),
+			},
+			{
+				path: 'search',
+				loadComponent: () => import('./componentes/zonaApp/pages/search/movie-search').then((m) => m.MovieSearch),
+			}
 		]
 	},
 	{

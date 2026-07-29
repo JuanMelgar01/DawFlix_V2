@@ -1,0 +1,25 @@
+<section class="movie-search">
+
+    <div class="movie-search__bar">
+
+        <input
+            type="text"
+            placeholder="Buscar películas..."
+            [formControl]="searchControl">
+
+    </div>
+
+
+    <section class="movie-search__results">
+
+        @for(movie of results(); track movie.id){
+
+            <app-movie-card
+                [movie]="movie">
+            </app-movie-card>
+
+        }
+
+    </section>
+
+</section>

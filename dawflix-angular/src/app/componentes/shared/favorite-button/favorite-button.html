@@ -1,0 +1,11 @@
+<button
+    class="favorite-button"
+    [class.favorite-button--active]="isFavorite()"
+    (click)="onClick($event)">
+
+    <lucide-icon
+        [img]="Heart"
+        class="favorite-button__icon">
+    </lucide-icon>
+
+</button>

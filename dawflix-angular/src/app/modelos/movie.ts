@@ -14,4 +14,12 @@ export interface Movie {
 
     releaseYear: number;
 
+    runtime: number;
+
+    tagline: string;
+
+    originalLanguage: string;
+    
+    genres: string[];
+
 }

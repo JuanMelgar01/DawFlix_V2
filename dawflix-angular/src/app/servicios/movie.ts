@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environment/environment';
 import { Observable, map, shareReplay } from 'rxjs';
 import { Movie } from '../modelos/movie';
+import { Trailer } from '../modelos/trailer';
 
 @Injectable({
   providedIn: 'root',
@@ -42,6 +43,20 @@ export class MovieService {
 
   getFeaturedMovie():Observable<Movie> {
     return this.http.get<Movie>(`${environment.apiUrl}/movies/featured`);
+  }
+
+  getMovieById(id: number): Observable<Movie> {
+    return this.http.get<Movie>(`${environment.apiUrl}/movies/${id}`);
+  }
+
+  getTrailerByMovieId(id: number): Observable<Trailer> {
+    return this.http.get<Trailer>(`${environment.apiUrl}/movies/${id}/videos`);
+  }
+
+  searchMovies(query: string): Observable<Movie[]> {
+    return this.http.get<Movie[]>(`${environment.apiUrl}/movies/search`, {
+      params: { query }
+    });
   }
 
 }

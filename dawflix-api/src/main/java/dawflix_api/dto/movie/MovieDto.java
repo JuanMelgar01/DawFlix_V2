@@ -1,5 +1,7 @@
 package dawflix_api.dto.movie;
 
+import java.util.List;
+
 public record MovieDto(
 
         Long id,
@@ -14,7 +16,15 @@ public record MovieDto(
 
         Double rating,
 
-        Integer releaseYear
+        Integer releaseYear,
+        
+        Integer runtime,
+
+        String tagline,
+
+        String original_language,
+
+        List<String> genres
 
 ) {
 }

@@ -1,11 +1,13 @@
 package dawflix_api.mapper;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.stereotype.Component;
 
 import dawflix_api.config.TmdbProperties;
 import dawflix_api.dto.movie.MovieDto;
+import dawflix_api.dto.tmdb.GenreDto;
 import dawflix_api.dto.tmdb.TmdbMovieDto;
 
 @Component
@@ -31,7 +33,20 @@ public class MovieMapper {
 
             movie.vote_average(),
 
-            getReleaseYear(movie.release_date())
+            getReleaseYear(movie.release_date()),
+
+            movie.runtime(),
+
+            movie.tagline(),
+
+            movie.original_language(),
+
+            movie.genres() != null
+                ? movie.genres()
+                    .stream()
+                    .map(GenreDto::name)
+                    .toList()
+                : List.of()
         );
     }
 

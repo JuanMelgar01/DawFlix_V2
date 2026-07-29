@@ -1,10 +1,10 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
-import { Hero } from './hero/hero';
-import { MovieRow } from './movieRow/movie-row';
-import { MovieService } from '../../servicios/movie';
-import { Movie } from '../../modelos/movie';
+import { Hero } from '../../hero/hero';
+import { MovieRow } from '../../movieRow/movie-row';
+import { MovieService } from '../../../../servicios/movie';
+import { Movie } from '../../../../modelos/movie';
 import { Observable } from 'rxjs/internal/Observable';
-import { FavoriteService } from '../../servicios/favorite-service';
+import { FavoriteService } from '../../../../servicios/favorite-service';
 
 @Component({
   selector: 'app-home',

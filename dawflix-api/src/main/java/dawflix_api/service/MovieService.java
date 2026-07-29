@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import dawflix_api.client.TmdbClient;
 import dawflix_api.dto.movie.MovieDto;
+import dawflix_api.dto.tmdb.TmdbVideoDto;
+import dawflix_api.dto.tmdb.TmdbVideosResponseDto;
 import dawflix_api.mapper.MovieMapper;
 import lombok.AllArgsConstructor;
 
@@ -61,6 +63,28 @@ public class MovieService {
     public List<MovieDto> getUpcomingMovies() {
         return tmdbClient
                 .getUpcomingMovies()
+                .results()
+                .stream()
+                .map(movieMapper::toMovieDTO)
+                .toList();
+    }
+
+    public TmdbVideoDto getTrailer(Long movieId){
+        TmdbVideosResponseDto response = tmdbClient.getTrailer(movieId);
+
+        return response.results().stream()
+        .filter(video -> video.site().equals("YouTube") && video.type().equals("Trailer"))
+        .findFirst()
+        .orElse(null);
+    }
+
+    public List<MovieDto> searchMovies(String query) {
+        
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+        return tmdbClient
+                .searchMovies(query)
                 .results()
                 .stream()
                 .map(movieMapper::toMovieDTO)
