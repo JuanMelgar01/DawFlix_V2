@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import IRespuestaBack from "../modelos/IRespuestaBack";
-
+import { environment } from "../../environment/environment";
 @Injectable({
     providedIn:'root'
 })
@@ -16,7 +16,7 @@ export class ServAPIBack{
         password: string
     }):Observable<IRespuestaBack>{
         return this.http
-                    .post<IRespuestaBack>('http://localhost:8084/api/user/register',
+                    .post<IRespuestaBack>(`${environment.apiUrl}/user/register`,
                         datosRegistro,
                         {
                             headers: {'Content-Type': 'application/json'}
@@ -29,7 +29,7 @@ export class ServAPIBack{
         password:string
     }):Observable<IRespuestaBack>{
         return this.http
-                    .post<IRespuestaBack>('http://localhost:8084/api/user/login',
+                    .post<IRespuestaBack>(`${environment.apiUrl}/user/login`,
                         datosLogin,
                         {
                             headers:{'Content-Type': 'application/json'}
@@ -41,7 +41,7 @@ export class ServAPIBack{
         console.log("Email recibido en el servicio: " + email);
         return this.http
         .get<boolean>(
-            `http://localhost:8084/api/user/check-email?email=${encodeURIComponent(email)}`,
+            `${environment.apiUrl}/user/check-email?email=${encodeURIComponent(email)}`,
             {
                 headers: {'Content-Type': 'application/json'}
             }
