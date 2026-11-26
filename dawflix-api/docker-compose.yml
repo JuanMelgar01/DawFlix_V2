@@ -1,9 +1,15 @@
 services:
-  mysql:
-    image: mysql:8.4
+  postgres:
+    image: postgres:17
     container_name: dawflix-db
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: dawflix
+      POSTGRES_DB: dawflix
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
     ports:
-      - "3306:3306"
+      - "5432:5432"
+    volumes:
+      - dawflix_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  dawflix_postgres_data:
